@@ -1,0 +1,29 @@
+# All Wikidata properties with the fields propbrowse needs, one row per property
+SELECT ?id ?datatype ?label ?description ?aliases ?examples ?types WHERE {
+  ?prop a wikibase:Property ;
+        wikibase:propertyType ?datatype .
+  BIND(STRAFTER(STR(?prop), STR(wd:)) AS ?id)
+
+  # English label/description, falling back to "mul"
+  OPTIONAL { ?prop rdfs:label ?labelEn FILTER(LANG(?labelEn) = "en") }
+  OPTIONAL { ?prop rdfs:label ?labelMul FILTER(LANG(?labelMul) = "mul") }
+  BIND(COALESCE(?labelEn, ?labelMul) AS ?label)
+  OPTIONAL { ?prop schema:description ?description FILTER(LANG(?description) = "en") }
+
+  # Each aggregate runs in its own subquery, so rows don't multiply against each other
+  OPTIONAL {
+    SELECT ?prop (GROUP_CONCAT(?alias; separator = "\t") AS ?aliases) WHERE {
+      ?prop skos:altLabel ?alias FILTER(LANG(?alias) = "en")
+    } GROUP BY ?prop
+  }
+  OPTIONAL {
+    SELECT ?prop (GROUP_CONCAT(STRAFTER(STR(?ex), "entity/Q"); separator = "|") AS ?examples) WHERE {
+      ?prop wdt:P1855 ?ex
+    } GROUP BY ?prop
+  }
+  OPTIONAL {
+    SELECT ?prop (GROUP_CONCAT(STRAFTER(STR(?type), STR(wd:)); separator = "|") AS ?types) WHERE {
+      ?prop wdt:P31 ?type
+    } GROUP BY ?prop
+  }
+}
