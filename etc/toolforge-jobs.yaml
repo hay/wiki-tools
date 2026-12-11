@@ -5,10 +5,11 @@
   schedule: "@daily"
   emails: onfailure
 - name: hay-propbrowse-getprops
-  command: cd $PWD && ./etc/wikidata-props/env/bin/python ./etc/wikidata-props/get-wikidata-props.py
+  command: cd $HOME/etc/wikidata-props && $HOME/.local/bin/uv run $HOME/etc/wikidata-props/propfetcher.py $HOME/public_html/propbrowse/props.json
   image: python3.13
   schedule: "@daily"
   emails: onfailure
+  mem: 512Mi
 - name: hay-sdsearch-locales
   command: node /data/project/hay/public_html/sdsearch/etc/update-locales.js
   image: node20
