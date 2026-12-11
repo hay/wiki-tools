@@ -106,3 +106,9 @@ hr, .footer {
         margin: 20px auto;
     }
 }
+
+.newsgrid {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 10px 5px;
+}
