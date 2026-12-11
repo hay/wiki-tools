@@ -9,7 +9,7 @@ Source code for all of my [wiki tools](http://tools.wmflabs.org/hay/)
     * VizQuery also needs a 'npm run build' to build the bundle.
 
 ### Running it (Docker)
-* Run `docker-compose up` to start the containers.
+* Run `docker-compose up` to start the containers or `just run-docker`
 * Navigate to http://localhost:4080/ to see the tools.
 * Make sure `PUBLIC_HTML_PATH` in `config.php` is set to `html` instead of `public_html`
 
@@ -42,8 +42,19 @@ You will then be provided a key and secret that you need to define in `OAUTH_DEP
 Alternatively, you can also set DEBUG in `config.php` to true, this will bypass the OAuth check. Obviously, you can't do edits then.
 
 ### Propbrowse
-To generate the `props.html` file that is used in the Wikidata Property browser, either:
-* Run the `get-wikidata-props.py` script located in `etc/wikidata-props`
+To generate the `props.json` file that is used in the Wikidata Property browser, either:
+* Run the `propfetch.py` script located in `etc/wikidata-props`:
+```sh
+cd etc/wikidata-props
+uv run propfetcher.py ../../public_html/propbrowse/props.json
+```
+
+Or even easier, run the `just` command:
+
+```sh
+just generate-propbrowse
+```
+
 * Or if you're lazy simply download it from the live site: http://tools.wmflabs.org/hay/propbrowse/props.html
 
 ## License
