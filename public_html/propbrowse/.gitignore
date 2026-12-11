@@ -1,4 +1,5 @@
 bundle.js
+dist
 props.html
 props.json
 node_modules

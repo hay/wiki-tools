@@ -1,40 +1,20 @@
 {
+  "name": "propbrowse",
   "private": true,
-  "version": "0.1.0",
-  "main": "index.js",
+  "version": "0.2.0",
+  "type": "module",
   "scripts": {
-    "build": "npm run build:js && npm run build:css",
-    "build:css": "npm run build:sass",
-    "build:js": "webpack -d",
-    "build:sass": "node-sass scss/style.scss style.css",
-    "dist": "webpack -p",
-    "postinstall": "npm run build",
-    "watch": "chokidar '../common/*.scss' 'scss/*.scss' -c 'npm run build:css' & webpack -dw"
+    "build": "vite build",
+    "dev": "vite",
+    "dist": "vite build",
+    "preview": "vite preview --port 5050"
   },
   "dependencies": {
-    "@babel/core": "^7.9.0",
-    "chokidar-cli": "^2.1.0",
-    "donot": "^0.4.1",
-    "loglevel": "^1.7.1",
-    "regenerator-runtime": "^0.13.5",
-    "valenski": "^1.4.0",
-    "vue": "^2.6.11",
-    "vue-i18n": "^8.25.0",
-    "vuex": "^3.6.2"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "babel-core": "^6.26.3",
-    "babel-loader": "^8.1.0",
-    "babel-plugin-transform-async-to-generator": "^6.24.1",
-    "babel-plugin-transform-runtime": "^6.23.0",
-    "babel-preset-env": "^1.7.0",
-    "css-loader": "^3.5.3",
-    "http-server": "^0.12.1",
-    "node-fetch": "^2.6.0",
-    "node-sass": "^6.0.1",
-    "vue-loader": "^15.9.1",
-    "vue-template-compiler": "^2.6.11",
-    "webpack": "^4.43.0",
-    "webpack-cli": "^3.3.11"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "sass": "^1.109.0",
+    "vite": "^8.4.2"
   }
 }

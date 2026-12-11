@@ -1,0 +1,28 @@
+:root {
+    --color-current : #acd5f9;
+    --color-link : blue;
+    --color-link-hover : navy;
+    --spacing-small : 0.25rem;
+    --spacing-medium : 1rem;
+    --spacing-large : 2rem;
+}
+
+#wrapper {
+    max-width: inherit;
+}
+
+main {
+    min-height: 100vh;
+}
+
+.flexrow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.text-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    cursor: pointer;
+}
