@@ -26,6 +26,10 @@ deploy-project-prod project: (build-project project) (_deploy "tools.hay" "./pub
 # Deploy a single project to test
 deploy-project-test project: (build-project project) (_deploy "tools.hay-test" "./public_html/" + project + "/" root_test + "public_html/" + project "--del")
 
+# Generate the props.json file for propbrowse
+generate-propbrowse:
+    cd etc/wikidata-props && uv run propfetcher.py ../../public_html/propbrowse/props.json
+
 # Add a Git hash to a version.txt
 git-stamp:
     git rev-parse HEAD > ./public_html/version.txt
